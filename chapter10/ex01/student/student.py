@@ -1,3 +1,4 @@
+
 """
 File: student.py
 Resources to manage a student's name and test scores.
@@ -35,8 +36,33 @@ class Student(object):
         """Returns the highest score."""
         return max(self.scores)
 
+    def __eq__(self, other):
+        return self.name == other.name
+
+    def __lt__(self, other):
+        return self.name < other.name
+
+    def __ge__(self, other):
+        return self.name >= other.name
+
     def __str__(self):
-        """Returns the string representation of the
-        student."""
         return "Name: " + self.name + "\nScores: " + \
-               ", ".join(map(str, self.scores))
+               " ".join(map(str, self.scores))
+
+
+def main():
+    student1 = Student("Alice", 3)
+    student2 = Student("Bob", 3)
+    student3 = Student("Alice", 3)
+
+    print("Alice == Bob:", student1 == student2)
+    print("Alice == Alice:", student1 == student3)
+    print("Alice < Bob:", student1 < student2)
+    print("Bob < Alice:", student2 < student1)
+    print("Bob >= Alice:", student2 >= student1)
+    print("Alice >= Bob:", student1 >= student2)
+    print("Alice >= Alice:", student1 >= student3)
+
+
+if __name__ == "__main__":
+    main()
