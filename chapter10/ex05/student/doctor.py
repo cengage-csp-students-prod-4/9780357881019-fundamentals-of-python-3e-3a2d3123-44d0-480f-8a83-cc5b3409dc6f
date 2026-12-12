@@ -1,3 +1,4 @@
+
 import random
 
 
@@ -16,7 +17,7 @@ class Doctor:
         )
 
         self.replacements = {
-            "I": "you",
+            "i": "you",
             "me": "you",
             "my": "your",
             "we": "you",
@@ -30,29 +31,22 @@ class Doctor:
     def signoff(self):
         return "Have a nice day!"
 
-    def reply(self, sentence):
-        if random.randint(1, 4) == 1:
-            return random.choice(self.hedges)
-        else:
-            return random.choice(self.qualifiers) + self.changePerson(sentence)
-
     def changePerson(self, sentence):
         words = sentence.split()
         replyWords = []
 
         for word in words:
-            replyWords.append(self.replacements.get(word, word))
+            replyWords.append(self.replacements.get(word.lower(), word))
 
         return " ".join(replyWords)
 
-    def getGreeting(self):
-        return self.greeting()
+    def reply(self, sentence):
+        probability = random.randint(1, 4)
 
-    def getSignoff(self):
-        return self.signoff()
-
-    def getReply(self, sentence):
-        return self.reply(sentence)
+        if probability == 1:
+            return random.choice(self.hedges)
+        else:
+            return random.choice(self.qualifiers) + self.changePerson(sentence)
 
 
 def main():
