@@ -1,17 +1,7 @@
-
-"""
-Program: doctor.py
-
-This program uses a Doctor class to respond to
-a patient's statements.
-"""
-
 import random
 
 
 class Doctor:
-    """Provides a greeting, replies, and a signoff."""
-
     def __init__(self):
         self.hedges = (
             "Please tell me more.",
@@ -35,35 +25,38 @@ class Doctor:
         }
 
     def greeting(self):
-        """Returns the doctor's greeting."""
         return "Good morning, I hope you are well today.\nWhat can I do for you?"
 
     def signoff(self):
-        """Returns the goodbye message."""
         return "Have a nice day!"
 
     def reply(self, sentence):
-        """Returns a response to the patient's statement."""
         if random.randint(1, 4) == 1:
             return random.choice(self.hedges)
-
-        return random.choice(self.qualifiers) + self.changePerson(sentence)
+        else:
+            return random.choice(self.qualifiers) + self.changePerson(sentence)
 
     def changePerson(self, sentence):
-        """Changes first-person pronouns to second person."""
         words = sentence.split()
-        newWords = []
+        replyWords = []
 
         for word in words:
-            newWords.append(self.replacements.get(word, word))
+            replyWords.append(self.replacements.get(word, word))
 
-        return " ".join(newWords)
+        return " ".join(replyWords)
+
+    def getGreeting(self):
+        return self.greeting()
+
+    def getSignoff(self):
+        return self.signoff()
+
+    def getReply(self, sentence):
+        return self.reply(sentence)
 
 
 def main():
-    """Handles the conversation with the patient."""
     doctor = Doctor()
-
     print(doctor.greeting())
 
     while True:
