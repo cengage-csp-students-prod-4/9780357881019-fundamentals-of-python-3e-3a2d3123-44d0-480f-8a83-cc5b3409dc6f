@@ -5,15 +5,15 @@ import random
 class Doctor:
     def __init__(self):
         self.hedges = (
-            "Please tell me more.",
-            "Many of my patients tell me the same thing.",
-            "Please continue."
+            "And what do you think about this?",
+            "I would like to hear more about that.",
+            "Go on."
         )
 
         self.qualifiers = (
-            "Why do you say that ",
             "You seem to think that ",
-            "Can you explain why "
+            "Did I just hear you say that ",
+            "Why do you believe that "
         )
 
         self.replacements = {
@@ -22,13 +22,14 @@ class Doctor:
             "my": "your",
             "we": "you",
             "us": "you",
-            "mine": "yours"
+            "mine": "yours",
+            "am": "are"
         }
 
     def greeting(self):
-        return "Good morning, I hope you are well today.\nWhat can I do for you?"
+        return "Hello, how can I help you today?"
 
-    def signoff(self):
+    def farewell(self):
         return "Have a nice day!"
 
     def changePerson(self, sentence):
@@ -41,12 +42,10 @@ class Doctor:
         return " ".join(replyWords)
 
     def reply(self, sentence):
-        probability = random.randint(1, 4)
-
-        if probability == 1:
+        if random.randint(1, 4) == 1:
             return random.choice(self.hedges)
         else:
-            return random.choice(self.qualifiers) + self.changePerson(sentence)
+            return random.choice(self.qualifiers) + self.changePerson(sentence) + "?"
 
 
 def main():
@@ -54,10 +53,10 @@ def main():
     print(doctor.greeting())
 
     while True:
-        sentence = input("\n>> ")
+        sentence = input("> ")
 
-        if sentence.upper() == "QUIT":
-            print(doctor.signoff())
+        if sentence.lower() == "quit":
+            print(doctor.farewell())
             break
 
         print(doctor.reply(sentence))

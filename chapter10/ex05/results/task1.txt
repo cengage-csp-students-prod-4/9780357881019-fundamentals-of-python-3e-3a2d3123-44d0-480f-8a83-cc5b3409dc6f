@@ -1,7 +1,6 @@
 
-Status: FAILED!
+Status: PASSED!
 Check: 1
 Test: The `greeting` method should return the string "Hello, how can I help you today?"
-Reason: The `greeting` method does not return the string "Hello, how can I help you today?"
-Error : AssertionError - Assertion failed: The `greeting` method does not return the string "Hello, how can I help you today?"
-Timestamp: 2026-12-12 00:37:03.808704
+Reason: None
+Timestamp: 2026-12-12 00:42:07.355965
